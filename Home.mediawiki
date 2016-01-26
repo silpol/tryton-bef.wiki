@@ -1,0 +1,29 @@
+## Contributions
+* [[Tryton]]
+ * [[Geographic types for Tryton]]
+ * [[Tryton_dependencies]]
+ * [[Tryton Android]]
+ * [[Tryton Modules]]
+* [[QGis]]
+
+### Trytond: Git branches
+* Allow to choose log level of Trytond: [source:](https://projects.bioecoforests.com/projects/tryton/repository/revisions/2.8_logs/entry) ([https://bugs.tryton.org/issue3182](https://bugs.tryton.org/issue3182))
+* Add support for geometry: source:../revisions/2.8_geometry/entry (https://bugs.tryton.org/issue2919)
+* HTTP protocol support: source:../revisions/2.8_http/entry
+* Add loggers & improve some logs: source:../revisions/2.8_err_handling/entry (needs 2.8_logs)
+
+## Documentation
+* Build instructions:
+ * Build instructions for pyspatialite
+ * Build instructions for neso
+
+## Obsolete Debian/Ubuntu packages
+Debian and Ubuntu Tryton Packages
+
+## Tryton Tips
+### Test PYSON expression
+
+    from trytond.pyson import PYSONDecoder, PYSONEncoder, If, Less, Eval
+    context = {'probability':50}
+    expr = If(Less(Eval('probability', 0), 75), 'red', 'black')
+    PYSONDecoder(context).decode(PYSONEncoder().encode(expr))
